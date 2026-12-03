@@ -1,4 +1,3 @@
-from selenium.common import NoSuchElementException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.ui import WebDriverWait
@@ -11,6 +10,8 @@ class LoginPage:
     LOGIN_BTN = (By.CSS_SELECTOR, "[type='submit']")
     OK_BTN = (By.LINK_TEXT, "OK")
     SIGN_OUT_BTN = (By.XPATH, "//button[normalize-space()='Log out']")
+    ALERT_POPUP = (By.XPATH, "//p[contains(text(), 'Login or Password incorrect')]")
+    ERROR_MESSAGE = (By.CSS_SELECTOR, "input[name='username'] + div.error")
 
     def __init__(self, driver):
         self.driver = driver
@@ -26,18 +27,11 @@ class LoginPage:
         self.driver.find_element(*self.PASSWORD_INPUT).clear()
         self.driver.find_element(*self.PASSWORD_INPUT).send_keys(password)
 
-    def submit_sign_in(self):
-        self.driver.find_element(*self.OK_BTN).click()
-
     def submit_login(self):
         self.driver.find_element(*self.LOGIN_BTN).click()
 
-    # def is_logged(self):
-    #     try:
-    #         self.driver.find_element(*self.SIGN_OUT_BTN).click()
-    #         return True
-    #     except NoSuchElementException:
-    #         return False
+    def submit_sign_in(self):
+        self.driver.find_element(*self.OK_BTN).click()
 
     def is_logged_in(self):
 
@@ -48,3 +42,23 @@ class LoginPage:
             return True
         except TimeoutError:
             return False
+
+    def get_error_message(self):
+
+        try:
+            element = WebDriverWait(self.driver, 3).until(
+                expected_conditions.visibility_of_element_located(self.ERROR_MESSAGE)
+            )
+            return element.text
+        except TimeoutError:
+            return ''
+
+    def get_alert_popup(self):
+
+        try:
+            element = WebDriverWait(self.driver, 3).until(
+                expected_conditions.visibility_of_element_located(self.ALERT_POPUP)
+            )
+            return element.text
+        except TimeoutError:
+            return ''
