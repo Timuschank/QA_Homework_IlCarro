@@ -8,16 +8,15 @@ class RegistrationPage:
     REGISTER_NAV_LINK = (By.CSS_SELECTOR, "[href='/register']")
     EMAIL_INPUT = (By.CSS_SELECTOR, "input[name='username']")
     PASSWORD_INPUT = (By.CSS_SELECTOR, "input[name='password']")
-    REGISTER_BTN = (By.CSS_SELECTOR, "[type='submit']")
-    OK_BTN = (By.LINK_TEXT, "OK")
-    OK_REGISTER_BTN = (By.CSS_SELECTOR, ".modal-content button")
-    REGISTERED_BTN = (By.CSS_SELECTOR, "div.modal-content p")
-    SIGN_OUT_BTN = (By.XPATH, "//button[normalize-space()='Log out']")
-    ALERT_POPUP = (By.XPATH, "//p[contains(text(), 'Login or Password incorrect')]")
-    ERROR_MESSAGE = (By.CSS_SELECTOR, "input[name='username'] + div.error")
     NAME_INPUT = (By.CSS_SELECTOR, "input[name='firstName']")
     LASTNAME_INPUT = (By.CSS_SELECTOR, "input[name='lastName']")
     CHECKBOX_INPUT = (By.ID, "terms-of-use")
+    REGISTER_BTN = (By.CSS_SELECTOR, "[type='submit']")
+    REGISTERED_BTN = (By.CSS_SELECTOR, ".modal-content button")
+    SIGN_OUT_BTN = (By.XPATH, "//button[normalize-space()='Log out']")
+    EMAIL_ERROR_MESSAGE = (By.CSS_SELECTOR, "input[name='username'] + div.error")
+    PASSWORD_ERROR_MESSAGE = (By.CSS_SELECTOR, "input[name='password'] + div.error")
+    EXISTS_ERROR_MESSAGE = ((By.XPATH, "//p[contains(text(), 'User already exists')]"))
 
     def __init__(self, driver):
         self.driver = driver
@@ -47,18 +46,8 @@ class RegistrationPage:
     def submit_register(self):
         self.driver.find_element(*self.REGISTER_BTN).click()
 
-    def submit_sign_in(self):
-        self.driver.find_element(*self.OK_BTN).click()
-
     def submit_after_register_sign_in(self):
-        self.driver.find_element(*self.OK_REGISTER_BTN).click()
-
-    # def is_logged(self):
-    #     try:
-    #         self.driver.find_element(*self.SIGN_OUT_BTN).click()
-    #         return True
-    #     except NoSuchElementException:
-    #         return False
+        self.driver.find_element(*self.REGISTERED_BTN).click()
 
     def is_logged_in(self):
 
@@ -70,33 +59,32 @@ class RegistrationPage:
         except TimeoutError:
             return False
 
-    def get_error_message(self):
+    def get_email_error_message(self):
+
+        try:
+            WebDriverWait(self.driver, 3).until(
+                expected_conditions.visibility_of_element_located(self.EMAIL_ERROR_MESSAGE)
+            )
+            return True
+        except TimeoutError:
+            return False
+
+    def get_password_error_message(self):
 
         try:
             element = WebDriverWait(self.driver, 3).until(
-                expected_conditions.visibility_of_element_located(self.ERROR_MESSAGE)
+                expected_conditions.visibility_of_element_located(self.PASSWORD_ERROR_MESSAGE)
+            )
+            return True
+        except TimeoutError:
+            return False
+
+    def get_exists_error_message(self):
+
+        try:
+            element = WebDriverWait(self.driver, 3).until(
+                expected_conditions.visibility_of_element_located(self.EXISTS_ERROR_MESSAGE)
             )
             return element.text
         except TimeoutError:
             return ''
-
-
-    def get_alert_popup(self):
-
-        try:
-            element = WebDriverWait(self.driver, 3).until(
-                expected_conditions.visibility_of_element_located(self.ALERT_POPUP)
-            )
-            return element.text
-        except TimeoutError:
-            return ''
-
-    # def get_alert_text(self):
-    #     alert = WebDriverWait(self.driver, 3).until(
-    #         expected_conditions.alert_is_present()
-    #     )
-    #
-    #     return alert.text
-    #
-    # def accept_alert(self):
-    #     self.driver.switch_to.alert.accept()
