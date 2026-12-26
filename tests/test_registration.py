@@ -8,8 +8,6 @@ VALID_EMAIL = 'timuschan@gmail.com'
 VALID_PASSWORD = 'Manuel12345$'
 INVALID_EMAIL = 'tngmail.com'
 INVALID_PASSWORD = '111'
-rand_integer = random.randint(1, 900000)
-RANDOM_VALID_EMAIL = f'timuschan+{rand_integer}@gmail.com'
 
 
 def test_registration_success(driver):
@@ -17,7 +15,10 @@ def test_registration_success(driver):
 
     register_page.open_register_form()
 
-    register_page.fill_email(RANDOM_VALID_EMAIL)
+    rand_integer = random.randint(1, 900000)
+    random_valid_email = f'timuschan+{rand_integer}@gmail.com'
+
+    register_page.fill_email(random_valid_email)
     register_page.fill_password(VALID_PASSWORD)
     register_page.fill_name(VALID_NAME)
     register_page.fill_lastname(VALID_LASTNAME)
