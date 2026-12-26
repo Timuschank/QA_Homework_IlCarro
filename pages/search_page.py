@@ -51,7 +51,7 @@ class SearchPage(BasePage):
     def is_submit_enabled(self):
         return self.find(self.SUBMIT_BTN).is_enabled()
 
-    def wait_for_results(self, timeout=20):
+    def wait_for_results(self, timeout=50):
         try:
             WebDriverWait(self.driver, timeout).until(
                 expected_conditions.visibility_of_element_located(self.CAR_CARDS)

@@ -12,12 +12,16 @@ from tests.test_login import VALID_EMAIL, VALID_PASSWORD
 from utils.logger_config import configure_logger
 from utils.selenium_listener import SeleniumEventListener
 
-configure_logger()
 logger = logging.getLogger(__name__)
 SCREENSHOTS_DIR = Path(__file__).parent / "screenshots"
 
 
-@pytest.fixture
+@pytest.fixture(scope="session", autouse=True)
+def setup_logging():
+    configure_logger()
+
+
+@pytest.fixture(scope="function")
 def driver():
     logger.info("Start driver")
     driver = webdriver.Chrome()
@@ -38,8 +42,8 @@ def pytest_runtest_makereport(item, call):
     setattr(item, "rep_" + report.when, report)
 
 
-@pytest.fixture(autouse=True)
-def save_screenshot_on_failure(request, driver):
+@pytest.fixture(scope="function", autouse=True)
+def save_screenshot_on_failure(request):
     yield
 
     setup_report = getattr(request.node, "rep_setup", None)
@@ -47,6 +51,10 @@ def save_screenshot_on_failure(request, driver):
     failed = (setup_report and setup_report.failed) or (call_report and call_report.failed)
 
     if not failed:
+        return
+
+    active_driver = request.node.funcargs.get("authenticated_driver") or request.node.funcargs.get("driver")
+    if active_driver is None:
         return
 
     SCREENSHOTS_DIR.mkdir(exist_ok=True)
@@ -57,11 +65,11 @@ def save_screenshot_on_failure(request, driver):
     screenshot_path = SCREENSHOTS_DIR / filename
 
     logger.error("Test failed: %s", request.node.nodeid)
-    if driver.save_screenshot(str(screenshot_path)):
+    if active_driver.save_screenshot(str(screenshot_path)):
         logger.info("Screenshot saved: %s", screenshot_path)
 
 
-@pytest.fixture
+@pytest.fixture(scope="function")
 def authenticated_driver(driver):
     login_page = LoginPage(driver)
     logger.info("Logging in user")
