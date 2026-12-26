@@ -40,7 +40,7 @@ def test_login_with_wrong_password(driver):
     login_page.submit_login()
 
     assert 'Login or Password incorrect' in login_page.get_alert_popup()
-    login_page.submit_sign_in()
+    login_page.close_error_popup()
 
 
 def test_login_with_unregistered_user(driver):
@@ -53,4 +53,4 @@ def test_login_with_unregistered_user(driver):
     login_page.submit_login()
 
     assert 'Login or Password incorrect' in login_page.get_alert_popup()
-    login_page.submit_sign_in()
+    login_page.close_error_popup()

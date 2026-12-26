@@ -17,7 +17,7 @@ class RegistrationPage(BasePage):
     SIGN_OUT_BTN = (By.XPATH, "//button[normalize-space()='Log out']")
     EMAIL_ERROR_MESSAGE = (By.CSS_SELECTOR, "input[name='username'] + div.error")
     PASSWORD_ERROR_MESSAGE = (By.CSS_SELECTOR, "input[name='password'] + div.error")
-    EXISTS_ERROR_MESSAGE = ((By.XPATH, "//p[contains(text(), 'User already exists')]"))
+    EXISTS_ERROR_MESSAGE = (By.XPATH, "//p[contains(text(), 'User already exists')]")
 
     def open_register_form(self):
         self.click(self.REGISTER_NAV_LINK)
@@ -66,7 +66,7 @@ class RegistrationPage(BasePage):
     def get_password_error_message(self):
 
         try:
-            element = WebDriverWait(self.driver, 3).until(
+            WebDriverWait(self.driver, 3).until(
                 expected_conditions.visibility_of_element_located(self.PASSWORD_ERROR_MESSAGE)
             )
             return True

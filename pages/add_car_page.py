@@ -22,7 +22,6 @@ class AddCarPage(BasePage):
     SERIAL_NUMBER_INPUT = (By.CSS_SELECTOR, "input[name='serialNumber']")
     PRICE_INPUT = (By.CSS_SELECTOR, "input[name='pricePerDay']")
     ABOUT_INPUT = (By.CSS_SELECTOR, "textarea[name='about']")
-    IMAGE_INPUT = (By.CSS_SELECTOR, "input[name='image']")
     PHOTO_FILE_INPUT = (By.CSS_SELECTOR, "#photo-file")
     SUBMIT_BTN = (By.CSS_SELECTOR, "button[type='submit']")
     SEATS_ERROR = (By.CSS_SELECTOR, "input[name='seats'] ~ div.error")
@@ -84,9 +83,6 @@ class AddCarPage(BasePage):
     def fill_about(self, about):
         self.fill(self.ABOUT_INPUT, about)
 
-    def fill_image(self, image):
-        self.fill(self.IMAGE_INPUT, image)
-
     def upload_photo(self, file_path):
         self.find(self.PHOTO_FILE_INPUT).send_keys(str(file_path))
 
@@ -104,8 +100,6 @@ class AddCarPage(BasePage):
         self.fill_serial_number(car.serial_number)
         self.fill_price(car.price)
         self.fill_about(car.about)
-        if car.image:
-            self.fill_image(car.image)
 
     def submit_car(self):
         self.click(self.SUBMIT_BTN)

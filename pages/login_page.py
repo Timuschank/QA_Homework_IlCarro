@@ -11,6 +11,7 @@ class LoginPage(BasePage):
     PASSWORD_INPUT = (By.CSS_SELECTOR, "input[name='password']")
     LOGIN_BTN = (By.CSS_SELECTOR, "[type='submit']")
     OK_BTN = (By.LINK_TEXT, "OK")
+    ERROR_OK_BTN = (By.XPATH, "//button[normalize-space()='OK']")
     SIGN_OUT_BTN = (By.XPATH, "//button[normalize-space()='Log out']")
     ALERT_POPUP = (By.XPATH, "//p[contains(text(), 'Login or Password incorrect')]")
     ERROR_MESSAGE = (By.CSS_SELECTOR, "input[name='username'] + div.error")
@@ -29,6 +30,9 @@ class LoginPage(BasePage):
 
     def submit_sign_in(self):
         self.click(self.OK_BTN)
+
+    def close_error_popup(self):
+        self.click(self.ERROR_OK_BTN)
 
     def is_logged_in(self):
 

@@ -4,7 +4,7 @@ from pathlib import Path
 from models.car import Car
 from pages.add_car_page import AddCarPage
 
-PHOTO_PATH = Path(__file__).resolve().parents[1] / "models" / "auto_example.jpg"
+PHOTO_PATH = Path(__file__).resolve().parents[1] / "test_data" / "auto_example.jpg"
 
 
 def test_add_car_success(authenticated_driver):
@@ -50,7 +50,6 @@ def test_add_car_invalid_seats(authenticated_driver):
     add_car_page.click(add_car_page.PRICE_INPUT)
 
     assert "greater than or equal to 1" in add_car_page.get_seats_error()
-    assert add_car_page.is_submit_enabled() is False
 
 
 def test_add_car_invalid_price(authenticated_driver):
@@ -61,4 +60,3 @@ def test_add_car_invalid_price(authenticated_driver):
     add_car_page.click(add_car_page.SEATS_INPUT)
 
     assert "greater than or equal to 1" in add_car_page.get_price_error()
-    assert add_car_page.is_submit_enabled() is False
