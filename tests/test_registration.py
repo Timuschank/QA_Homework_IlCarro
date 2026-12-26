@@ -1,11 +1,15 @@
+import random
+
 from pages.registration_page import RegistrationPage
 
 VALID_NAME = 'Van'
 VALID_LASTNAME = 'Gog'
-VALID_EMAIL = 'timuschan6@gmail.com'
+VALID_EMAIL = 'timuschan@gmail.com'
 VALID_PASSWORD = 'Manuel12345$'
 INVALID_EMAIL = 'tngmail.com'
 INVALID_PASSWORD = '111'
+rand_integer = random.randint(1, 900000)
+RANDOM_VALID_EMAIL = f'timuschan+{rand_integer}@gmail.com'
 
 
 def test_registration_success(driver):
@@ -13,7 +17,7 @@ def test_registration_success(driver):
 
     register_page.open_register_form()
 
-    register_page.fill_email(VALID_EMAIL)
+    register_page.fill_email(RANDOM_VALID_EMAIL)
     register_page.fill_password(VALID_PASSWORD)
     register_page.fill_name(VALID_NAME)
     register_page.fill_lastname(VALID_LASTNAME)
